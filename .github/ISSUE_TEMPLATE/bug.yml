@@ -18,7 +18,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Mote and macOS versions
-      placeholder: "Mote 0.2.0, macOS 26.1"
+      label: Mote version and system
+      description: On Linux, also the distribution and the compositor (`mote --version`, `mote doctor`).
+      placeholder: "Mote 0.7.0, macOS 26.1 · or · Mote 0.1.0, Arch Linux, Hyprland 0.52"
     validations:
       required: true
