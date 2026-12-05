@@ -8,7 +8,7 @@
 Set an expiration date on what you download. When time is up, Mote sends it to the Trash.
 
 [![Download for macOS](https://img.shields.io/badge/Download-Mote.dmg-2ea043?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Andss-ye/mote-releases/releases/latest/download/Mote.dmg)
-[![Install on Linux](https://img.shields.io/badge/Install-Linux-2ea043?style=for-the-badge&logo=linux&logoColor=white)](#linux)
+[![Download for Linux](https://img.shields.io/badge/Download-.tar.gz-2ea043?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Andss-ye/mote-releases/releases/download/linux-v0.1.0/mote-linux-x86_64-0.1.0.tar.gz)
 
 [![Latest release](https://img.shields.io/github/v/release/Andss-ye/mote-releases?label=release&color=2ea043)](https://github.com/Andss-ye/mote-releases/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Andss-ye/mote-releases/total?color=2ea043)](https://github.com/Andss-ye/mote-releases/releases)
@@ -39,7 +39,7 @@ Paste this in Terminal:
 curl -fsSL https://raw.githubusercontent.com/Andss-ye/mote-releases/main/install.sh | sh
 ```
 
-It downloads the latest `Mote.dmg`, copies Mote to **Applications** and opens it. Because `curl` does not mark the download as coming from a browser, macOS shows no warning. Read [`install.sh`](install.sh) first if you like: it is short.
+On a Mac it downloads the latest `Mote.dmg`, copies Mote to **Applications** and opens it; on Linux the same command installs the Linux version (see [Linux](#linux)). Because `curl` does not mark the download as coming from a browser, macOS shows no warning. Read [`install.sh`](install.sh) first if you like: it is short.
 
 Prefer the DMG? Its window shows these same steps.
 
@@ -67,12 +67,12 @@ It downloads the newest `linux-v*` release, checks its SHA-256, installs Mote fo
 
 Run `mote doctor` to check your session. On Hyprland the `Ctrl Alt` shortcuts register themselves while the island is on screen; elsewhere, bind them to `mote key <id>` (see `mote --help`).
 
-Prefer to install by hand? Download `mote-linux-x86_64-<version>.tar.gz` and `SHA256SUMS` from the [Linux release](https://github.com/Andss-ye/mote-releases/releases), then:
+Prefer to install by hand? Download [`mote-linux-x86_64-0.1.0.tar.gz`](https://github.com/Andss-ye/mote-releases/releases/download/linux-v0.1.0/mote-linux-x86_64-0.1.0.tar.gz) and [`SHA256SUMS`](https://github.com/Andss-ye/mote-releases/releases/download/linux-v0.1.0/SHA256SUMS), then:
 
 ```sh
 sha256sum -c SHA256SUMS
 tar xzf mote-linux-x86_64-*.tar.gz && mote-*/install.sh
-mote login on && systemctl --user start mote
+mote doctor && mote login on && systemctl --user start mote
 ```
 
 To update, run the install command again. To uninstall, run `~/.local/opt/mote/uninstall.sh` (add `--purge` to also delete your preferences).
